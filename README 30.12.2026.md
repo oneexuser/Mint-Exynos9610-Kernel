@@ -1,17 +1,10 @@
-![Mint branding](https://i.ibb.co/9WV53PD/Banner-New-Dark.png)
-
-# Mint Kernel
-
-_Freshen up your Galaxy. An optimized, One UI-first kernel for Samsung Galaxy devices on the Exynos 9610 platform._
-
-#### Common Mint kernel source for the Exynos 9610 Platform
+![Mint-Exynos9610-Kernel](https://drive.google.com/file/d/1uclrZ1BGoZGboIodPJOiyYlyloOB3aCH/view?usp=sharing)
+# Mint Exynos9610 Kernel
 
 Supports the following devices:
 
 - Samsung Galaxy A50 (`a50`)
-
-Looking for the Linux kernel readme? [Click here.](https://github.com/TenSeventy7/android_kernel_samsung_exynos9610_mint/blob/android-12.0/README_Kernel)
-
+  
 ## Source References and Contributors
 
 Mint Kernel will **never** be possible without the unwavering work of these awesome people. I have tried my best to keep their authorships on the commit history. Thank you very much!
@@ -29,21 +22,11 @@ Mint Kernel will **never** be possible without the unwavering work of these awes
  - [StormBreaker Kernel](https://github.com/stormbreaker-project/kernel_xiaomi_surya) (@stormbreaker-project) and [Stratosphere Kernel](https://github.com/Stratosphere-Kernel/android_kernel_xiaomi_surya) (@Stratosphere-Kernel) for the POCO X3
  - [Artemis Kernel for the Pixel 4 XL](https://github.com/celtare21/kernel_google_coral) (@celtare21)
  - [GS101/Tensor SoC Kernel Source](https://github.com/AndreiLux/GS101) (@Google/@AndreiLux)
+ - [edited by CRP](https://github.com/oneexuser) (@oneexprod/@reeliuser/@oneexuser)
 
 ## About
 
-Mint is an optimized kernel source based on Samsung's open-source kernel drops of the Galaxy A50. Additional features include:
-
- - Built with LLVM/Clang (`proton-clang`) 13
- - Built with Link-Time Optimizations (LTO) enabled
- - A fully-revamped Exynos Mobile Scheduler (EMS) optimized for low-latency tasks.
- - A smarter governor with boost algorithms from the Galaxy S10 as well as 'inferencing' from the S20.
- - Added additional I/O schedulers, `anxiety` is set as default.
- - Various kernel and performance improvements from Linux upstream, and even from Qualcomm devices.
- - Backported changes from multiple devices, including newer Galaxy devices.
- - RAM Plus support (requires ROM support), including support for per-process swap.
- - Disabled basic Samsung hardening (Knox, etc).
- - Added support for WireGuard VPN tunnel.
+a mint kernel with a modified "sec_battery" that disables and spoofs pmic temperature checks , among other things
 
 ## How to Install
 
@@ -56,27 +39,6 @@ Mint is an optimized kernel source based on Samsung's open-source kernel drops o
  5. Reboot to **System**  instead of recovery.
  6. ???
  7. Profit
- 
-## Building Locally
-
-Local and GitHub Action builds of Mint are built using **Ubuntu 22.04 LTS**. The following prerequisites are needed to build with this source:
-
-### Ubuntu/Debian
-
-```
-sudo apt-get install libelf-dev bzip2 bc p7zip-full jq git python3 python-is-python3
-```
-
-### Fedora
-
-```
-sudo dnf install elfutils-libelf-devel bzip2 bc p7zip jq git python3
-```
-
-Once you have the prerequisites installed, simply run this on the Terminal.
-
-`./build.sh -d|--device <device> -v|--variant <variant> -a|--android <Android version> [main options]`
-
 **Device options:**
 
 ```

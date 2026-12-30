@@ -1,1 +1,0 @@
-Mint Exynos9610 Kernel - a kernel (version 14) for the Galaxy A50 running One UI , featuring a modified "sec_battery" file in which certain temperature related checks have been disabled or bypassed ,among various other changes

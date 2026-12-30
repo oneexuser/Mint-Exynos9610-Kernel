@@ -9,11 +9,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 120
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        type:
+            type:
           [
             oneui-12-e,
             oneui-12-p,

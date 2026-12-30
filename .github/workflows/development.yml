@@ -10,11 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 120
-
     strategy:
       fail-fast: false
       matrix:
-            type:
+        type:
           [
             oneui-12-e,
             oneui-12-p,
@@ -25,7 +24,6 @@ jobs:
             aosp-11-e,
             aosp-11-p,
           ]
-
     steps:
       - uses: actions/checkout@v3
 

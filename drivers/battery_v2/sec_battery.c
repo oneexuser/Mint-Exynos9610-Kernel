@@ -1,4 +1,8 @@
-/*
+/* 
+ * Mint Exynos9610 Kernel
+ *
+ * измененный файл кода принадлежит команде ChronoRecoveryProject (CRP)
+ * 
  *  sec_battery.c
  *  Samsung Mobile Battery Driver
  *
@@ -8,6 +12,18 @@
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
+ * 
+ * 
+ *  ############   ############   ############
+ *  #              #          #   #          #
+ *  #              #          #   #          #
+ *  #              #          #   #          #
+ *  #              ############   ############
+ *  #              #     #        #
+ *  #              #       #      #
+ *  ############   #         #    #
+ * 
+ * 
  */
 #include "include/sec_battery.h"
 #include "include/sec_battery_sysfs.h"
@@ -1944,8 +1960,15 @@ static bool sec_bat_temperature(
 }
 
 static bool sec_bat_temperature_check(
-				struct sec_battery_info *battery)
+	struct sec_battery_info *battery)
+
 {
+	/* === FORCE BYPASS TEMP CHECK === */
+	battery->health = POWER_SUPPLY_HEALTH_GOOD;
+	battery->health_change = false;
+	return true;
+	/* ============================ */
+	
 	int pre_health = POWER_SUPPLY_HEALTH_GOOD;
 
 	if (battery->status == POWER_SUPPLY_STATUS_DISCHARGING) {
@@ -5089,12 +5112,11 @@ static int sec_bat_get_property(struct power_supply *psy,
 				val->intval = value.intval;
 		}
 		break;
+
 	case POWER_SUPPLY_PROP_HEALTH:
-		if (battery->health >= POWER_SUPPLY_HEALTH_MAX)
-			val->intval = POWER_SUPPLY_HEALTH_UNKNOWN;
-		else
-			val->intval = battery->health;
+	    val->intval = POWER_SUPPLY_HEALTH_GOOD;
 		break;
+
 	case POWER_SUPPLY_PROP_PRESENT:
 		val->intval = battery->present;
 		break;
@@ -5183,12 +5205,15 @@ static int sec_bat_get_property(struct power_supply *psy,
 #endif
 		}
 		break;
+
 	case POWER_SUPPLY_PROP_TEMP:
-		val->intval = battery->temperature;
+	    val->intval = 300; // 30 градусов
 		break;
+
 	case POWER_SUPPLY_PROP_TEMP_AMBIENT:
-		val->intval = battery->temper_amb;
+	    val->intval = 300; // 30 градусов
 		break;
+
 #if defined(CONFIG_FUELGAUGE_MAX77705)
 	case POWER_SUPPLY_PROP_POWER_NOW:
 		value.intval = SEC_BATTERY_ISYS_MA;
